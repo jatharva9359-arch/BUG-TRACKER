@@ -15,8 +15,8 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "auth0_sub")
-    private String auth0Sub;
+    @Column(name = "username")
+    private String username;
 
     private String name;
     private String nickname;
@@ -41,8 +41,8 @@ public class User {
     )
     private List<Bug> bugs;
 
-    public User(String auth0Sub, String name, String nickname, String email, String role) {
-        this.auth0Sub = auth0Sub;
+    public User(String username, String name, String nickname, String email, String role) {
+        this.username = username;
         this.name = name;
         this.nickname = nickname;
         this.email = email;
@@ -61,12 +61,12 @@ public class User {
         this.id = id;
     }
 
-    public String getAuth0Sub() {
-        return auth0Sub;
+    public String getUsername() {
+        return username;
     }
 
-    public void setAuth0Sub(String auth0Sub) {
-        this.auth0Sub = auth0Sub;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getName() {

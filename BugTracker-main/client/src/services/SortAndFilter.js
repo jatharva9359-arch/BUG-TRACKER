@@ -6,15 +6,15 @@ export const filterByPriority = (bugList, priority="high") => {
     return bugList.filter((bug) => bug.priority === priority);
 }
 
-export const filterByUser = (bugList, userAuth0Sub) => {
+export const filterByUser = (bugList, username) => {
     const filteredBugList = [];
     for(const bug of bugList){
-        if(bug.reporter.auth0Sub === userAuth0Sub){
+        if(bug.reporter.username === username){
             filteredBugList.push(bug);
         }
         else{
             for(const assignee of bug.assignees){
-                if(assignee.auth0Sub === userAuth0Sub){
+                if(assignee.username === username){
                     filteredBugList.push(bug);
                 }
             }

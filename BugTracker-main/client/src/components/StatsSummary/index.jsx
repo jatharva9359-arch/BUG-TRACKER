@@ -13,7 +13,7 @@ const StatsSummary = ({ foundUserSub }) => {
   }, []);
 
   const fetchStats = () => {
-    fetch('http://localhost:9090/bugs')
+    fetch('http://localhost:8080/bugs')
       .then((result) => result.json())
       .then((data) => {
         const totalBugs = data.length;

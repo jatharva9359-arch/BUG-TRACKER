@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { useAuth0 } from "@auth0/auth0-react";
+import { useUser } from "../../../contexts/UserContext";
 import NewBugForm from "../NewBugForm";
 import BugRows from "../BugRows";
 import { filterByPriority, filterByActive, sortByDate, sortByPriority, filterByUser  } from "../../../services/SortAndFilter";
 import { deleteBug, patchBug } from "../../../services/BugsService";
-import { GrFilter } from 'react-icons/gr';
-import { MdSort } from 'react-icons/md';
 
 const BugTable = ({ foundUserSub }) => {
-  const { user } = useAuth0();
+  const { currentUser } = useUser();
   const [allBugs, setAllBugs] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [bugsToRender, setBugsToRender] = useState([]);
@@ -43,7 +41,7 @@ const BugTable = ({ foundUserSub }) => {
   }, []);
 
   const getAllUsers = () => {
-    fetch("http://localhost:9090/users")
+    fetch("http://localhost:8080/users")
       .then((result) => result.json())
       .then((data) => setAllUsers(data));
   };
@@ -96,7 +94,7 @@ const BugTable = ({ foundUserSub }) => {
   }, [allBugs]);
 
   const getAllBugs = () => {
-    fetch("http://localhost:9090/bugs")
+    fetch("http://localhost:8080/bugs")
     .then((result) => result.json())
     .then((data) => {
       setAllBugs(filterByUser(data, foundUserSub));
@@ -196,26 +194,24 @@ const BugTable = ({ foundUserSub }) => {
 
   return (
 
-    <div className='ml-72 pt-24 pb-16 pr-10 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-950 dark:to-gray-950 min-h-screen'>
 
-    <div className='max-w-7xl mx-auto'>
+    <div className='ml-72 pt-24 pb-8 pr-10 bg-gray-50 dark:bg-gray-950 min-h-screen'>
 
-    <div className='mb-10 animate-slide-down'>
-      <h1 className="text-5xl font-bold bg-gradient-orange bg-clip-text text-transparent">My Issues</h1>
-      <p className="text-gray-600 dark:text-gray-400 mt-3 text-lg">View and manage your assigned issues</p>
-      <div className='h-1 w-16 bg-gradient-orange rounded-full mt-4'></div>
+    <div className='max-w-7xl mx-auto' >
+
+    <div className='mb-8'>
+      <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">My Issues</h1>
+      <p className="text-gray-600 dark:text-gray-400 mt-2">View and manage your assigned issues</p>
     </div>
+
+
 
     <div className={`${isAddingBug == true ? 'backdrop-blur-xl' : ''}`}>
     <div className="flex flex-col dark:text-white">
-      
-      {/* Filters Section */}
-      <div className="mb-6 p-6 bg-white dark:bg-gray-900 rounded-2xl shadow-md border border-gray-100 dark:border-gray-800">
-        <div className="flex flex-wrap gap-4 items-center">
-          <div className="flex items-center gap-2">
-            <GrFilter className="text-orange-500" />
-            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Filter by:</span> 
-          </div>
+      <div className="flex flex-row">
+        <div className="ml-2 mt-2 mb-2 flex flex-wrap justify-between">
+        <div className="">
+        <label className="sort-labels">Filter by:</label> 
           <select value={priorityFilter} onChange={onFilterByPriority} className="filter-dropdown">
             <option value="clear" disabled hidden>
               Priority
@@ -233,12 +229,11 @@ const BugTable = ({ foundUserSub }) => {
             <option value="true">open</option>
             <option value="false">closed</option>
           </select>
-
-          <div className="ml-auto flex items-center gap-2">
-            <MdSort className="text-orange-500" />
-            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Sort by:</span>
           </div>
+          <div className="flex">
+          <label className="sort-labels">Sort by:</label>
           <select value={dateSort} onChange={onSortByDate} className="filter-dropdown">
+  
             <option value="clear" disabled hidden>
               Date
             </option>
@@ -252,80 +247,88 @@ const BugTable = ({ foundUserSub }) => {
             <option value="highestFirst">highest first</option>
             <option value="lowestFirst">lowest first</option>
           </select>
+          </div>
+          {/* {isEditing == true ? 
+          <button onClick={() => removeBug()}>Remove Bugs</button>
+          : isEditing == false} */}
         </div>
+        {/* <div>
+          <button onClick={() => handleEditingClick()} className="mt-2 mb-2 bg-orange-400 rounded hover:bg-orange-600 p-2 ">
+            Edit
+          </button>
+        </div> */}
+        {/* <div>
+          <button onClick={() => {toggleAdding()}} className="font-zappr text-4xl bg-orange-400 rounded mt-2 mb-2 ml-1 hover:bg-orange-600 p-2 w-10">+</button>
+        </div> */}
       </div>
-
-      {/* Table Section */}
-      <div className="-my-2 overflow-x-auto shadow-xl rounded-2xl border border-gray-100 dark:border-gray-800">
-        <div className="py-2 align-middle inline-block min-w-full px-6">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="table-header dark:bg-gray-800">
+      <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+        <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+          <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-white dark:bg-[#1a1c23] shadow-xl">
               <tr>
-                <th
-                  scope="col"
-                  className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-widest"
-                >
-                  Assignees
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-widest"
-                >
-                  Description
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-widest"
-                >
-                  Priority
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-widest"
-                >
-                  Status
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-widest"
-                >
-                  Reporter
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-widest"
-                >
-                  Date
-                </th>
-                <th scope="col" className="relative px-6 py-4">
-                  <span className="sr-only">Edit</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-900 dark:divide-gray-700">
-              <BugRows
-              bugsToRender={bugsToRender}
-              isEditing={isEditing}
-              checked={checked}
-              handleOnChange={handleOnChange}
-              handleToggleActive={handleToggleActive}
-              removeBug={removeBug}
-              handleChangePriority={handleChangePriority}
-              onAddAssignee={onAddAssignee}
-              allUsers={allUsers}
-              addUserFieldValue={addUserFieldValue}
-              onRemoveAssignee={onRemoveAssignee}
-              />
-            </tbody>
-          </table>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-[#9c9c9c] uppercase tracking-wider"
+                  >
+                    Assignees
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-[#9c9c9c] uppercase tracking-wider"
+                  >
+                    Description
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-[#9c9c9c] uppercase tracking-wider"
+                  >
+                    Priority
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-[#9c9c9c] uppercase tracking-wider"
+                  >
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-[#9c9c9c] uppercase tracking-wider"
+                  >
+                    Reporter
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-[#9c9c9c] uppercase tracking-wider"
+                  >
+                    Date
+                  </th>
+                  <th scope="col" className="relative px-6 py-3">
+                    <span className="sr-only">Edit</span>
+                  </th>
+                </tr>
+
+                <BugRows
+                bugsToRender={bugsToRender}
+                isEditing={isEditing}
+                checked={checked}
+                handleOnChange={handleOnChange}
+                handleToggleActive={handleToggleActive}
+                removeBug={removeBug}
+                handleChangePriority={handleChangePriority}
+                onAddAssignee={onAddAssignee}
+                allUsers={allUsers}
+                addUserFieldValue={addUserFieldValue}
+                onRemoveAssignee={onRemoveAssignee}
+                />
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-
-      {/* End Table Section */}
+      </div>
     </div>
-    </div>
-
-    {/* End main content wrapper divs */}
     </div>
     </div>
   );

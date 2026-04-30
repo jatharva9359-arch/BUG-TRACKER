@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="0378437f-6518-4d5c-8359-f96424894f12" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/bug.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/bug.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/MODERNIZATION_SUMMARY.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/BugContainer/BugTable/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/BugContainer/BugTable/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/BugContainer/MyBugs/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/BugContainer/MyBugs/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/BugContainer/NewBugForm/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/BugContainer/NewBugForm/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/DashboardContainer/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/DashboardContainer/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/DashboardWidgets/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/DashboardWidgets/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/SideBar/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/SideBar/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/SideBarContent/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/SideBarContent/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/StatsSummary/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/StatsSummary/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/components/TopNavigation/index.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/components/TopNavigation/index.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/client/src/services/SortAndFilter.js" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/client/src/services/SortAndFilter.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/db/bug_service_db.mv.db" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/db/bug_service_db.mv.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/db/bug_service_db.trace.db" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/db/bug_service_db.trace.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/components/DataLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/components/DataLoader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/controllers/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/controllers/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/models/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/models/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/repositories/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/src/main/java/com/bugtracker/codeclan/bugtracker/repositories/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BugTracker-main/server/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/BugTracker-main/server/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/STARTUP_INSTRUCTIONS.md" beforeDir="false" afterPath="$PROJECT_DIR$/STARTUP_INSTRUCTIONS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db/bug_service_db.mv.db" beforeDir="false" afterPath="$PROJECT_DIR$/db/bug_service_db.mv.db" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CodeStyleSettingsInfer">
+    <option name="done" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectCodeStyleSettingsMigration">
+    <option name="version" value="2" />
+  </component>
+  <component name="ProjectId" id="35YvQoj2gdEsrOxwGNYLJcMlrOy" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "last_opened_file_path": "C:/Users/athar/OneDrive/Desktop/PROJECTS/bug/BugTracker-main/server",
+    "project.structure.last.edited": "Problems",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.code.analysis.last.selected.profile": "pProject Default"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="bugtracker" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="bugtracker" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0378437f-6518-4d5c-8359-f96424894f12" name="Changes" comment="" />
+      <created>1763299809773</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1763299809773</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

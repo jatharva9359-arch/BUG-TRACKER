@@ -14,7 +14,7 @@ const NewBugForm = ({ onBugAddition }) => {
     }, []);
   
     const getAllUsers = () => {
-      fetch("http://localhost:9090/users")
+      fetch("http://localhost:8080/users")
         .then((result) => result.json())
         .then((data) => setAllUsers(data));
     };

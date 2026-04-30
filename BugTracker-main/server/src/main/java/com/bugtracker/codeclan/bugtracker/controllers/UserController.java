@@ -31,14 +31,14 @@ public class UserController {
 //        return new ResponseEntity(userRepository.findById(id), HttpStatus.OK);
 //    }
 
-    @GetMapping(value = "/users/{auth0Sub}")
-    public ResponseEntity getUserByAuth0Sub(@PathVariable String auth0Sub){
-        return new ResponseEntity(userRepository.findByAuth0Sub(auth0Sub), HttpStatus.OK);
+    @GetMapping(value = "/users/{username}")
+    public ResponseEntity getUserByUsername(@PathVariable String username){
+        return new ResponseEntity(userRepository.findByUsername(username), HttpStatus.OK);
     }
 
     @PostMapping(value = "/users")
     public ResponseEntity<User> postUser(@RequestBody User user){
-        User foundUser = userRepository.findByAuth0Sub(user.getAuth0Sub());
+        User foundUser = userRepository.findByUsername(user.getUsername());
         if (foundUser == null) {
             userRepository.save(user);
             return new ResponseEntity<>(user, HttpStatus.CREATED);

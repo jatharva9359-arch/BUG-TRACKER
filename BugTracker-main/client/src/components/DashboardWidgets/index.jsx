@@ -18,7 +18,7 @@ const AllWidgets = ({ foundUserSub }) => {
     const [lowBugsCount, setLowBugsCount] = useState(0);
 
     const getAllBugs = () => {
-        fetch("http://localhost:9090/bugs")
+        fetch("http://localhost:8080/bugs")
         .then((result) => result.json())
         .then((data) => {
           setAllBugs(data);

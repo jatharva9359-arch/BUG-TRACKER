@@ -1,67 +1,40 @@
 import DashboardContainer from './components/DashboardContainer';
 import SideBar from './components/SideBar';
-import { useAuth0 } from '@auth0/auth0-react';
 import TopNavigation from './components/TopNavigation'
 import React, { useEffect, useState } from 'react';
 import Loading from './components/Loading';
+import Login from './components/Auth/Login';
 import BugTable from './components/BugContainer/BugTable';
+import RequireRole from './components/Auth/RequireRole';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import MyBugs from './components/BugContainer/MyBugs'
 import ReportBugContainer from './components/ReportBugContainer';
+import { useUser } from './contexts/UserContext';
 
 function App() {
 
-  const { isLoading, loginWithRedirect, isAuthenticated, user } = useAuth0();
-  const [foundUser, setFoundUser] = useState(null);
-
-  const baseURL = 'http://localhost:9090/users/';
-
-
-
-  const postUser = (payload) => {
-    return fetch(baseURL, {
-        method: 'POST',
-        body: JSON.stringify(payload),
-        headers: { 'Content-Type': 'application/json'}
-    })
-    .then(res => res.json())
-    .then(data => setFoundUser(data));
-  }
-  
-  const checkUserInDB = () => {
-
-    const userData = {
-      "auth0Sub": user.sub,
-      "name": user.name,
-      "nickname": user.nickname,
-      "email": user.email,
-      "role": user["http://demozero.net/roles"][0]
-    };
-
-    postUser(userData);
-  }
-
-  useEffect(() => {
-    if(isAuthenticated){
-      checkUserInDB();
-    }
-  }, [user])
+  const { currentUser } = useUser();
   
 
 
-  if (isLoading) return <Loading />
+  if (!currentUser) {
+    return <Login />
+  }
 
   return (
-    !isAuthenticated &&(loginWithRedirect()),
     <>
       <Router>
         <TopNavigation />
         <SideBar />
         <Routes>
-          <Route exact path='/' element={<DashboardContainer foundUserSub={user.sub}/>} />
-          <Route exact path='bugs' element={<BugTable />} />
-          <Route exact path='mybugs' element={<MyBugs foundUserSub={user.sub} />} />
-          <Route exact path='report' element={<ReportBugContainer />}/>
+          <Route exact path='/' element={<DashboardContainer foundUserSub={currentUser?.username}/>} />
+          <Route exact path='bugs' element={
+            <RequireRole role='admin'>
+              <BugTable />
+            </RequireRole>
+          } />
+          <Route exact path='mybugs' element={<MyBugs foundUserSub={currentUser?.username} />} />
+          <Route exact path='report' element={<ReportBugContainer />} />
         </Routes>
     </Router>
   </>
